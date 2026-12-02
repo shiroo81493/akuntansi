@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>The Accounting Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F7F9;--tx:#263746;--card:#fff;--bd:#DCE5ED;--nv:#123B60;--dn:#0D2D49;--ac:#397EAF;--lb:#A9C5DC;--ok:#1d8a4e;--er:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b2338;--tx:#e6edf3;--card:#123B60;--bd:#2a5478;--ok:#5fd18f;--er:#ff8f82}}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+.w{max-width:1120px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:9;background:var(--dn);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+nav .w{display:flex;gap:18px;align-items:center;overflow-x:auto;height:56px;white-space:nowrap}
+nav b{font-family:Manrope;margin-right:auto}nav a{color:var(--lb);text-decoration:none;font-size:14px}nav a:hover,nav a:focus-visible{color:#fff}
+.hero{background:var(--dn);color:#fff;padding:90px 0 70px}
+.hero .w{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.lbl{font:600 12px Manrope;letter-spacing:.18em;text-transform:uppercase;color:var(--lb)}
+.hero h1{font-size:clamp(38px,6vw,72px);font-weight:800}.hero h1 span{display:inline-block}
+.hero p{color:var(--lb);max-width:520px}
+.btn{display:inline-block;background:var(--ac);color:#fff;border:0;padding:12px 22px;font:600 14px Manrope;cursor:pointer;text-decoration:none;margin:4px 8px 4px 0;transition:.2s}
+.btn:hover{background:#fff;color:var(--nv)}.btn.o{background:none;border:1px solid var(--lb)}.btn.s{padding:8px 14px}
+section{padding:80px 0}section.d{background:var(--nv);color:#fff}
+section h2{font-size:clamp(28px,4vw,46px);font-weight:800}
+.num{font:800 80px Manrope;color:var(--lb);opacity:.5;line-height:1}
+.g2{display:grid;grid-template-columns:1fr 2fr;gap:40px}
+details{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--nv);margin:10px 0;padding:14px 18px;color:var(--tx)}
+summary{cursor:pointer;font:600 16px Manrope}summary:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+details p{margin:.6em 0}.f{font-family:monospace;background:var(--bg);padding:8px 12px;display:block;border-left:3px solid var(--ac)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:20px 0}
+.tabs button{background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:8px 12px;font:600 13px Manrope;cursor:pointer}
+.tabs button.on{background:var(--nv);color:#fff}
+.lab{background:var(--card);border:1px solid var(--bd);padding:22px;color:var(--tx)}
+.ov{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th{background:var(--nv);color:#fff;text-align:left;padding:8px;font:600 12px Manrope;white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--bd)}td:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}table.j td{text-align:left}table.j td:nth-child(5){text-align:right}
+tr.t td{font-weight:700;background:var(--bg)}
+.ok{color:var(--ok);font-weight:600}.er{color:var(--er);font-weight:600}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
+input,select{padding:9px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;width:100%}
+.note{font-size:14px;opacity:.85}
+.q{margin:18px 0;padding-bottom:12px;border-bottom:1px solid var(--bd)}.q label{display:block;padding:6px 0;cursor:pointer}
+.rv{opacity:1}
+@media(max-width:800px){.hero .w,.g2{grid-template-columns:1fr}.num{font-size:48px}section{padding:56px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<nav><div class="w"><b>THE ACCOUNTING LAB</b><a href="#modul">Modul</a><a href="#lab">Simulasi Siklus</a><a href="#ujian">Ujian</a><a href="#progres">Progres</a></div></nav>
+<header class="hero"><div class="w"><div><div class="lbl" id="hl">Akuntansi Perusahaan Jasa · Kelas XI</div>
+<h1 id="ht">Understand Accounting. Experience Every Transaction.</h1>
+<p id="hp">Belajar siklus akuntansi dari debit-kredit sampai jurnal pembalik, lalu jalankan seluruh siklus PT Cakrawala Jasa dengan data yang saling terhubung.</p>
+<div id="hb"><a class="btn" href="#modul">Mulai Belajar</a><a class="btn o" href="#lab">Buka Simulasi</a></div></div>
+<svg id="hs" viewBox="0 0 320 260" role="img" aria-label="Diagram T-account: debit di kiri, kredit di kanan"><rect x="20" y="20" width="280" height="220" fill="none" stroke="#A9C5DC" stroke-width="2"/><line x1="160" y1="20" x2="160" y2="240" stroke="#A9C5DC" stroke-width="2"/><line x1="20" y1="70" x2="300" y2="70" stroke="#A9C5DC" stroke-width="2"/><text x="90" y="52" fill="#fff" font-size="20" text-anchor="middle" font-family="Manrope" font-weight="800">DEBIT</text><text x="230" y="52" fill="#fff" font-size="20" text-anchor="middle" font-family="Manrope" font-weight="800">KREDIT</text><rect x="40" y="95" width="100" height="14" fill="#397EAF"/><rect x="40" y="125" width="60" height="14" fill="#397EAF"/><rect x="180" y="95" width="80" height="14" fill="#A9C5DC"/><text x="160" y="228" fill="#A9C5DC" font-size="12" text-anchor="middle">Σ Debit = Σ Kredit</text></svg></div></header>
+
+<section id="modul"><div class="w"><div class="g2"><div><div class="num">01</div><h2>13 Modul Siklus Akuntansi</h2><p class="note">Buka tiap modul untuk membaca pengertian, aturan, rumus, dan kesalahan umum. Modul yang dibuka tercatat di Progres.</p></div><div id="mods"></div></div></div></section>
+
+<section class="d" id="lab"><div class="w"><div class="lbl">Kantor Akuntansi Virtual</div><h2>PT Cakrawala Jasa — Januari 2026</h2>
+<p style="color:var(--lb)">Semua tab memakai satu data jurnal. Tambah atau hapus transaksi, lalu lihat buku besar, neraca saldo, kertas kerja, laporan, dan penutupan ikut dihitung ulang.</p>
+<div class="tabs" id="tabs"></div><div class="lab" id="out"></div><p id="tst" class="note" style="color:var(--lb)"></p><button class="btn o s" id="rs">Reset data simulasi</button></div></section>
+
+<section id="ujian"><div class="w"><div class="g2"><div><div class="num">02</div><h2>Pusat Ujian</h2><p class="note">Skor otomatis dan pembahasan tiap soal.</p></div><div id="quiz"></div></div></div></section>
+<section class="d" id="progres"><div class="w"><h2>Progres Saya</h2><div id="pg"></div></div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+// ===== DATA AKUN =====
+const AL=[['kas','Kas','A'],['piu','Piutang Usaha','A'],['perl','Perlengkapan','A'],['alat','Peralatan','A'],['aksus','Akm. Penyusutan Peralatan','A','K'],['ubank','Utang Bank','L'],['ugaji','Utang Gaji','L'],['modal','Modal Pemilik','E'],['prive','Prive','D'],['ikl','Ikhtisar Laba/Rugi','E'],['jasa','Pendapatan Jasa','R'],['bgaji','Beban Gaji','X'],['bsewa','Beban Sewa','X'],['blis','Beban Listrik','X'],['bperl','Beban Perlengkapan','X'],['bsusut','Beban Penyusutan Peralatan','X']]
+.map(([id,n,t,nb])=>({id,n,t,nb:nb||(['A','X','D'].includes(t)?'D':'K')}));
+const AC=Object.fromEntries(AL.map(a=>[a.id,a]));
+const TYPE={A:'Aset',L:'Liabilitas',E:'Ekuitas',D:'Prive',R:'Pendapatan',X:'Beban'};
+const SEED=()=>({j:[['2026-01-01','Pemilik menyetor modal tunai','kas','modal',60e6],['2026-01-02','Beli peralatan tunai','alat','kas',12e6],['2026-01-03','Beli perlengkapan tunai','perl','kas',2e6],['2026-01-05','Terima pendapatan jasa tunai','kas','jasa',15e6],['2026-01-08','Jasa diberikan secara kredit','piu','jasa',8e6],['2026-01-12','Terima pelunasan piutang','kas','piu',3e6],['2026-01-14','Terima pinjaman bank','kas','ubank',10e6],['2026-01-20','Bayar gaji karyawan','bgaji','kas',4e6],['2026-01-22','Bayar sewa kantor','bsewa','kas',3e6],['2026-01-25','Bayar listrik','blis','kas',0.5e6],['2026-01-28','Pemilik mengambil kas pribadi','prive','kas',1e6]].map((r,i)=>({id:'t'+i,date:r[0],desc:r[1],d:r[2],c:r[3],amt:r[4]})),adj:false,sisa:800000,umur:5,gaji:500000,tab:'jurnal',acc:'kas',done:{},quiz:{},n:20});
+let S;try{S=JSON.parse(localStorage.getItem('acclab1'))}catch(e){}if(!S||!S.j)S=SEED();
+const sv=()=>{try{localStorage.setItem('acclab1',JSON.stringify(S))}catch(e){}};
+// ===== MESIN AKUNTANSI =====
+const nm=es=>{const m={};es.forEach(e=>{m[e.d]=(m[e.d]||0)+e.amt;m[e.c]=(m[e.c]||0)-e.amt});return m};
+const adjE=()=>{const m=nm(S.j);const used=Math.max(0,(m.perl||0)-S.sisa),dep=Math.round((m.alat||0)/(S.umur*12));
+return [{date:'2026-01-31',desc:'Perlengkapan terpakai = awal + beli − sisa',d:'bperl',c:'perl',amt:used},{date:'2026-01-31',desc:'Penyusutan peralatan = (biaya − residu) / umur / 12',d:'bsusut',c:'aksus',amt:dep},{date:'2026-01-31',desc:'Gaji yang masih harus dibayar',d:'bgaji',c:'ugaji',amt:S.gaji}].filter(e=>e.amt>0)};
+const f=n=>Math.round(n).toLocaleString('id-ID'),f0=n=>n?f(n):'';
+const T=(h,rows,cls)=>`<div class="ov"><table class="${cls||''}"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr${r.t?' class=t':''}>${(r.t?r.t:r).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const tot=(l,a,b)=>({t:[l,f(a),f(b)]});
+const sp=n=>[n>0?n:0,n<0?-n:0];
+function calc(){const A=adjE(),m0=nm(S.j),m1=nm(S.j.concat(A));const sum=(t,m,s)=>AL.filter(a=>a.t==t).reduce((x,a)=>x+s*(m[a.id]||0),0);
+const rev=sum('R',m1,-1),exp=sum('X',m1,1),laba=rev-exp,modal0=-(m0.modal||0),prive=m1.prive||0,mAkhir=modal0+laba-prive;
+const aset=sum('A',m1,1),liab=sum('L',m1,-1);
+const C=[];AL.filter(a=>a.t=='X'&&m1[a.id]).forEach(a=>C.push({d:'ikl',c:a.id,amt:m1[a.id]}));
+AL.filter(a=>a.t=='R'&&m1[a.id]).forEach(a=>C.unshift({d:a.id,c:'ikl',amt:-m1[a.id]}));
+if(laba)C.push(laba>0?{d:'ikl',c:'modal',amt:laba}:{d:'modal',c:'ikl',amt:-laba});if(prive)C.push({d:'modal',c:'prive',amt:prive});
+const m2=nm(S.j.concat(A,C));return{A,m0,m1,m2,C,rev,exp,laba,modal0,prive,mAkhir,aset,liab}}
+const tbRows=m=>{const r=AL.filter(a=>Math.round(m[a.id]||0)).map(a=>[a.n,...sp(m[a.id]).map(f0)]);const D=AL.reduce((x,a)=>x+Math.max(0,m[a.id]||0),0),K=AL.reduce((x,a)=>x+Math.max(0,-(m[a.id]||0)),0);
+r.push(tot('Total',D,K));r.push({t:[Math.round(D)==Math.round(K)?'<span class=ok>✓ Seimbang</span>':'<span class=er>✗ Tidak seimbang</span>','','']});return r};
+const acs=(id,o='')=>AL.filter(a=>a.id!='ikl').map(a=>`<option value="${a.id}"${a.id==id?' selected':''}>${a.n}</option>`).join('');
+function tests(){const c=calc(),bal=m=>Math.round(Object.values(m).reduce((x,y)=>x+y,0))==0,r=[];
+r.push(['Neraca saldo seimbang',bal(c.m0)]);r.push(['NS setelah penyesuaian seimbang',bal(c.m1)]);
+r.push(['Aset = Liabilitas + Ekuitas akhir',Math.round(c.aset)==Math.round(c.liab+c.mAkhir)]);
+r.push(['Akun sementara nol setelah penutupan',AL.filter(a=>'RXD'.includes(a.t)||a.id=='ikl').every(a=>Math.round(c.m2[a.id]||0)==0)]);
+r.push(['NS setelah penutupan seimbang',bal(c.m2)]);r.push(['Modal akhir (NS pasca penutupan) = laporan',Math.round(-(c.m2.modal||0))==Math.round(c.mAkhir)]);
+r.push(['Semua jurnal punya debit ≠ kredit akun & jumlah > 0',S.j.every(e=>e.d!=e.c&&e.amt>0)]);return r}
+// ===== TAB RENDER =====
+const TABS={jurnal:'Jurnal Umum',besar:'Buku Besar',ns:'Neraca Saldo',adj:'Penyesuaian',kk:'Kertas Kerja',lap:'Laporan Keuangan',tutup:'Penutupan',pasca:'NS Pasca Penutupan',balik:'Jurnal Pembalik'};
+const V={
+jurnal(){const rows=S.j.map(e=>[e.date,e.desc,'D '+AC[e.d].n,'K '+AC[e.c].n,f(e.amt),`<button class="btn s" onclick="del('${e.id}')" aria-label="Hapus ${e.desc}">Hapus</button>`]);
+return `<p class=note>Setiap entri otomatis seimbang: satu akun didebit dan satu dikredit dengan jumlah sama. Untuk mengedit, hapus lalu catat ulang.</p>`+T(['Tanggal','Keterangan','Debit','Kredit','Rp',''],rows,'j')+`<div class=fm><input id=fd type=date value="2026-01-30" aria-label="Tanggal"><input id=fk placeholder="Keterangan" aria-label="Keterangan"><select id=fa aria-label="Akun debit">${acs('kas')}</select><select id=fc aria-label="Akun kredit">${acs('kas')}</select><input id=fn type=number placeholder="Jumlah (Rp)" aria-label="Jumlah"><button class=btn onclick="add()">Catat</button></div><p id=msg role=alert></p>`},
+besar(){const es=S.j.concat(S.adj?calc().A:[]).filter(e=>e.d==S.acc||e.c==S.acc),a=AC[S.acc];let b=0;
+const rows=es.map(e=>{const dr=e.d==S.acc;b+=(dr==(a.nb=='D'))?e.amt:-e.amt;return[e.date,e.desc,dr?f(e.amt):'',dr?'':f(e.amt),f(b)]});
+return `<select onchange="S.acc=this.value;sv();R()" aria-label="Pilih akun">${AL.filter(x=>x.id!='ikl').map(x=>`<option value=${x.id}${x.id==S.acc?' selected':''}>${x.n}</option>`).join('')}</select><p class=note>${a.n}: ${TYPE[a.t]}, saldo normal ${a.nb=='D'?'Debit':'Kredit'}. Saldo akhir = ${a.nb=='D'?'debit − kredit':'kredit − debit'}.</p>`+T(['Tanggal','Keterangan','Debit','Kredit','Saldo'],rows.concat([tot('Saldo akhir',0,0).t?{t:['Saldo akhir','','','',f(b)]}:0]),'')},
+ns(){const c=calc();return `<p class=note>Saldo semua akun dari jurnal (belum disesuaikan). Seimbang tidak menjamin tiap transaksi benar: salah akun dengan jumlah sama tidak terdeteksi.</p>`+T(['Akun','Debit','Kredit'],tbRows(c.m0))},
+adj(){const c=calc();return `<p class=note>Sisa perlengkapan (Rp) <input type=number value=${S.sisa} onchange="S.sisa=+this.value;sv();R()" style="width:140px"> Umur peralatan (tahun) <input type=number value=${S.umur} min=1 onchange="S.umur=Math.max(1,+this.value);sv();R()" style="width:80px"></p>`+T(['Tanggal','Dasar perhitungan','Debit','Kredit','Rp'],c.A.map(e=>[e.date,e.desc,AC[e.d].n,AC[e.c].n,f(e.amt)]),'j')+`<button class=btn onclick="S.adj=!S.adj;sv();R()">${S.adj?'Batalkan penyesuaian':'Terapkan penyesuaian'}</button> <span class="${S.adj?'ok':'note'}">${S.adj?'✓ Sudah diterapkan (tidak bisa ganda)':'Belum diterapkan'}</span>`},
+kk(){const c=calc();let t=Array(10).fill(0);const rows=AL.filter(a=>a.id!='ikl'&&(c.m1[a.id]||c.m0[a.id])).map(a=>{const x=[...sp(c.m0[a.id]||0),...sp(nm(c.A)[a.id]||0),...sp(c.m1[a.id]||0)],isl='RX'.includes(a.t);x.push(...(isl?sp(c.m1[a.id]||0):[0,0]),...(isl?[0,0]:sp(c.m1[a.id]||0)));x.forEach((v,i)=>t[i]+=v);return[a.n,...x.map(f0)]});
+rows.push({t:['Jumlah',...t.map(f)]});rows.push({t:['Laba/Rugi','','','','','','',...(c.laba>=0?[f(c.laba),'',f(0),f(c.laba)]:['',f(-c.laba),f(-c.laba),'']).slice(0,2),...(c.laba>=0?['',f(c.laba)]:[f(-c.laba),''])]});
+return `<p class=note>Kolom: Neraca Saldo, Penyesuaian, NS Setelah Penyesuaian, Laba Rugi, Neraca. Pendapatan/beban pindah ke Laba Rugi; aset, liabilitas, modal, prive ke Neraca. ${S.adj?'':'(Penyesuaian dihitung walau belum diterapkan di buku besar.)'}</p>`+T(['Akun','NS D','NS K','Pny D','Pny K','NSSP D','NSSP K','LR D','LR K','Nrc D','Nrc K'],rows)},
+lap(){const c=calc(),g=t=>AL.filter(a=>a.t==t&&c.m1[a.id]).map(a=>[a.n,f(Math.abs(c.m1[a.id]))]);
+return `<h3>Laporan Laba Rugi</h3>`+T(['Keterangan','Rp'],[...g('R'),tot('Total pendapatan',c.rev,0).t.slice(0,2),...g('X'),['Total beban',f(c.exp)],{t:[c.laba>=0?'Laba bersih':'Rugi bersih',f(Math.abs(c.laba))]}])+`<h3>Perubahan Modal</h3>`+T(['Keterangan','Rp'],[['Modal awal',f(c.modal0)],['Laba bersih (rugi dikurangkan)',f(c.laba)],['Prive',f(-c.prive)],{t:['Modal akhir',f(c.mAkhir)]}])+`<h3>Neraca</h3>`+T(['Keterangan','Rp'],[...AL.filter(a=>a.t=='A'&&c.m1[a.id]).map(a=>[a.n,f(a.nb=='K'?-c.m1[a.id]:c.m1[a.id])+(a.nb=='K'?' (−)':'')]),{t:['Total aset',f(c.aset)]},...g('L'),{t:['Total liabilitas',f(c.liab)]},['Modal akhir',f(c.mAkhir)],{t:['Liabilitas + Ekuitas',f(c.liab+c.mAkhir)]}])+`<p class="${Math.round(c.aset)==Math.round(c.liab+c.mAkhir)?'ok':'er'}">${Math.round(c.aset)==Math.round(c.liab+c.mAkhir)?'✓ Aset = Liabilitas + Ekuitas':'✗ Neraca tidak seimbang'}</p>`},
+tutup(){const c=calc(),st=['1. Tutup pendapatan ke Ikhtisar L/R','2. Tutup beban ke Ikhtisar L/R','3. Tutup Ikhtisar L/R ke Modal','4. Tutup Prive ke Modal'];
+const k=e=>e.d=='ikl'&&e.c=='modal'||e.d=='modal'&&e.c=='ikl'?2:e.d=='modal'?3:e.c=='ikl'?0:1;
+return `<p class=note>Hasil: ${c.laba>=0?'laba, Ikhtisar L/R didebit dan Modal dikredit':'rugi, Modal didebit dan Ikhtisar L/R dikredit'}.</p>`+T(['Tahap','Debit','Kredit','Rp'],c.C.map(e=>[st[k(e)],AC[e.d].n,AC[e.c].n,f(e.amt)]),'j')},
+pasca(){const c=calc();return `<p class=note>Hanya akun permanen yang tersisa; akun pendapatan, beban, prive, dan Ikhtisar L/R bernilai nol.</p>`+T(['Akun','Debit','Kredit'],tbRows(c.m2))},
+balik(){const g=S.gaji;return `<p class=note>Hanya penyesuaian akrual yang layak dibalik. Penyusutan dan perlengkapan terpakai tidak dibalik.</p>`+T(['Tahap','Debit','Kredit','Rp'],[['31 Jan: penyesuaian','Beban Gaji','Utang Gaji',f(g)],['1 Feb: jurnal pembalik','Utang Gaji','Beban Gaji',f(g)],['Februari: bayar gaji 4.500.000 (seluruhnya didebit ke Beban Gaji)','Beban Gaji','Kas','4.500.000'],['Hasil: Beban Gaji Februari','','',f(4.5e6-g)]],'j')+`<p class=note>Tanpa jurnal pembalik, pembayaran harus dipecah antara Utang Gaji dan Beban Gaji. Dengan pembalik, pembayaran dicatat sederhana dan beban tidak diakui dua kali.</p>`}};
+function R(){document.getElementById('tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k==S.tab?'on':''}" onclick="S.tab='${k}';sv();R()">${v}</button>`).join('');
+document.getElementById('out').innerHTML=V[S.tab]();const t=tests(),p=t.filter(x=>x[1]).length;
+document.getElementById('tst').innerHTML=`Uji mesin akuntansi: ${p}/${t.length} lolos ${t.filter(x=>!x[1]).map(x=>'<br>✗ '+x[0]).join('')}`;prog()}
+function add(){const d=fd.value,k=fk.value.trim(),a=fa.value,c=fc.value,n=+fn.value,m=[];
+if(!d)m.push('Tanggal belum diisi.');if(!k)m.push('Keterangan belum diisi.');if(a==c)m.push('Akun debit dan kredit tidak boleh sama: satu transaksi harus memengaruhi dua akun berbeda.');if(!(n>0))m.push('Jumlah harus lebih dari 0, sebab total debit harus sama dengan total kredit.');
+if(m.length){msg.className='er';msg.textContent=m.join(' ');return}S.j.push({id:'t'+S.n++,date:d,desc:k,d:a,c:c,amt:n});S.j.sort((x,y)=>x.date<y.date?-1:1);sv();R()}
+function del(id){S.j=S.j.filter(e=>e.id!=id);sv();R()}
+// ===== MODUL =====
+const M=[['Mekanisme Debit dan Kredit','Debit = sisi kiri, kredit = sisi kanan. Aset, beban, prive bersaldo normal debit; liabilitas, modal, pendapatan bersaldo normal kredit. Debit tidak selalu berarti bertambah: bergantung pada saldo normal akun.','Aset = Liabilitas + Ekuitas','Menganggap debit selalu menambah, kredit selalu mengurangi.'],
+['Analisis Transaksi','Baca transaksi, tentukan akun yang terpengaruh, klasifikasikan, tentukan bertambah/berkurang, lalu tempatkan di debit/kredit. Contoh: bayar listrik Rp500.000 tunai → Beban Listrik (debit), Kas (kredit).','Total debit = Total kredit','Hanya mencatat satu akun.'],
+['Transaksi Internal dan Eksternal','Transaksi eksternal melibatkan pihak luar (beli, jual, bayar). Transaksi internal terjadi di dalam perusahaan tanpa pihak luar, misalnya penyusutan dan pemakaian perlengkapan.','—','Mengira penyusutan butuh bukti dari pihak luar.'],
+['Jurnal Umum','Catatan pertama transaksi berurutan waktu: tanggal, akun, keterangan, debit, kredit. Akun yang didebit ditulis lebih dulu.','Σ Debit = Σ Kredit','Jurnal tidak seimbang atau tanggal tidak berurutan.'],
+['Buku Besar','Kumpulan akun tempat jurnal dipindahkan (posting). Setiap akun punya saldo berjalan.','Saldo akhir (normal debit) = awal + debit − kredit','Memindahkan ke sisi yang salah atau posting dua kali.'],
+['Neraca Saldo','Daftar saldo semua akun buku besar untuk menguji keseimbangan debit dan kredit.','Total debit = Total kredit','Mengira seimbang berarti pasti benar.'],
+['Jurnal Penyesuaian','Menyesuaikan akun akhir periode: perlengkapan, penyusutan, beban akrual, beban dibayar di muka, pendapatan akrual, pendapatan diterima di muka.','Perlengkapan terpakai = awal + beli − sisa; Penyusutan = (biaya − residu) / umur','Lupa menyesuaikan atau menyesuaikan dua kali.'],
+['Neraca Saldo Setelah Penyesuaian','Saldo akun setelah jurnal penyesuaian; dasar penyusunan laporan keuangan.','Saldo disesuaikan = saldo awal ± penyesuaian','Memakai saldo sebelum penyesuaian.'],
+['Kertas Kerja / Neraca Lajur','Alat bantu bernajur: NS, penyesuaian, NS disesuaikan, laba rugi, neraca. Beban dan pendapatan ke laba rugi; sisanya ke neraca.','Selisih kolom laba rugi = laba/rugi bersih','Salah menaruh akun pada kolom.'],
+['Laporan Keuangan','Laba rugi, perubahan modal, dan neraca, disusun dari saldo yang disesuaikan.','Laba = Pendapatan − Beban; Modal akhir = Modal awal + Investasi + Laba − Prive','Rugi ditambahkan ke modal, bukan dikurangkan.'],
+['Jurnal Penutup','Menutup akun sementara (pendapatan, beban, prive) dalam 4 tahap: pendapatan→Ikhtisar L/R, beban→Ikhtisar L/R, Ikhtisar L/R→Modal, Prive→Modal.','Saldo akun sementara = 0','Menutup akun permanen seperti Kas.'],
+['Neraca Saldo Setelah Penutupan','Daftar akun permanen yang masih bersaldo setelah penutupan.','Total debit = Total kredit','Memasukkan akun yang sudah ditutup.'],
+['Jurnal Pembalik','Dibuat awal periode berikutnya untuk membalik penyesuaian akrual agar pencatatan pembayaran/penerimaan tidak mengakui beban atau pendapatan dua kali.','Jurnal pembalik = kebalikan jurnal penyesuaian','Membalik penyusutan atau perlengkapan.']];
+document.getElementById('mods').innerHTML=M.map((m,i)=>`<details ontoggle="if(this.open){S.done[${i}]=1;sv();prog()}"><summary>${String(i+1).padStart(2,'0')} · ${m[0]}</summary><p>${m[1]}</p><span class=f>${m[2]}</span><p class=note><b>Kesalahan umum:</b> ${m[3]}</p></details>`).join('');
+// ===== UJIAN =====
+const Q=[['Saldo normal akun Beban adalah…',['Debit','Kredit'],0,'Beban bertambah di debit sehingga saldo normalnya debit.'],['Bayar gaji tunai dijurnal…',['D Kas, K Beban Gaji','D Beban Gaji, K Kas'],1,'Beban bertambah (debit), kas berkurang (kredit).'],['Neraca saldo seimbang berarti semua transaksi pasti benar.',['Benar','Salah'],1,'Salah akun dengan jumlah sama tetap seimbang.'],['Akun yang ditutup pada jurnal penutup…',['Kas','Pendapatan Jasa'],1,'Hanya akun sementara yang ditutup.'],['Jika laba bersih, jurnal penutup tahap 3…',['D Ikhtisar L/R, K Modal','D Modal, K Ikhtisar L/R'],0,'Laba menambah modal.'],['Jurnal pembalik cocok untuk…',['Beban gaji yang masih harus dibayar','Penyusutan peralatan'],0,'Penyesuaian akrual dibalik; penyusutan tidak.']];
+document.getElementById('quiz').innerHTML=Q.map((q,i)=>`<div class=q><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<label><input type=radio name=q${i} style="width:auto" onchange="ans(${i},${j})"> ${o}</label>`).join('')}<div id=e${i} role=status></div></div>`).join('');
+function ans(i,j){S.quiz[i]=j==Q[i][2]?1:0;document.getElementById('e'+i).innerHTML=`<span class="${S.quiz[i]?'ok':'er'}">${S.quiz[i]?'Benar. ':'Belum tepat. '}</span>${Q[i][3]}`;sv();prog()}
+function prog(){const d=Object.keys(S.done).length,q=Object.values(S.quiz).reduce((a,b)=>a+b,0),t=tests().filter(x=>x[1]).length;
+document.getElementById('pg').innerHTML=`<p>Modul dibaca: <b>${d}/13</b></p><p>Skor ujian: <b>${q}/${Q.length}</b> (dijawab ${Object.keys(S.quiz).length})</p><p>Siklus simulasi: <b>${S.adj?'penyesuaian diterapkan':'penyesuaian belum diterapkan'}</b>, uji mesin ${t}/7</p>`}
+let armed=0;rs.onclick=()=>{if(!armed){armed=1;rs.textContent='Klik sekali lagi untuk menghapus semua data';setTimeout(()=>{armed=0;rs.textContent='Reset data simulasi'},4000);return}S=SEED();sv();armed=0;rs.textContent='Reset data simulasi';document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);document.querySelectorAll('[id^=e]').forEach(x=>{if(/^e\d$/.test(x.id))x.innerHTML=''});R()};
+R();
+// ===== ANIMASI =====
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||typeof gsap=='undefined')return;
+try{const h=document.getElementById('ht');h.innerHTML=h.textContent.split(' ').map(w=>`<span>${w}&nbsp;</span>`).join('');
+gsap.timeline().from('#hl',{opacity:0,y:10,duration:.5}).from('#ht span',{yPercent:80,opacity:0,stagger:.08,duration:.6},'-=.2').from('#hp',{opacity:0,y:16,duration:.6},'-=.2').from('#hb a',{opacity:0,y:12,stagger:.12,duration:.4}).from('#hs',{clipPath:'inset(0 100% 0 0)',duration:1},'-=.8');
+if(typeof ScrollTrigger!='undefined'){gsap.registerPlugin(ScrollTrigger);document.querySelectorAll('section h2,.num,details').forEach(el=>gsap.from(el,{opacity:0,y:24,duration:.7,scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+if(typeof Lenis!='undefined'){const l=new Lenis();l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0)}}}catch(e){}})();
+</script></body></html>
